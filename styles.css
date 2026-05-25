@@ -97,3 +97,23 @@ body {
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
+
+/* RTL Header & Navigation Spacing Adjustments */
+html[dir="rtl"] header nav.space-x-8 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1 !important;
+}
+
+html[dir="rtl"] header nav .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1 !important;
+}
+
+html[dir="rtl"] header nav .border-l {
+    border-left-width: 0 !important;
+    border-right-width: 1px !important;
+}
+
+html[dir="rtl"] header nav .pl-6 {
+    padding-left: 0 !important;
+    padding-right: 1.5rem !important; /* 24px */
+}
+
