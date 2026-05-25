@@ -1,4 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+/* Typography Hierarchy & Readability Constraints */
+h1, h2 {
+    font-weight: 550 !important; /* Below 600 */
+}
+
+h3, h4, h5, h6 {
+    font-weight: 500 !important; /* Subheadings: Between 400–550 */
+}
+
+p, li {
+    font-weight: 400 !important; /* Paragraphs: Between 400–550 */
+}
+
+/* Map Tailwind utility classes to respect hierarchy constraints */
+.font-bold {
+    font-weight: 550 !important; /* Below 600 */
+}
+
+.font-semibold {
+    font-weight: 500 !important; /* Between 400–550 */
+}
+
+.font-extrabold {
+    font-weight: 550 !important; /* Below 600 */
+}
 
 html {
     scroll-behavior: smooth;
@@ -6,6 +32,7 @@ html {
 
 body {
     font-family: 'Outfit', sans-serif;
+    font-weight: 400;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -20,11 +47,11 @@ body {
     background: #121212;
 }
 ::-webkit-scrollbar-thumb {
-    background: #8B5A2B;
+    background: #BE123C;
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #6a4420;
+    background: #9F1239;
 }
 
 /* Scroll to top button */

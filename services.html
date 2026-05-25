@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | NordicSpa Rentals</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { dark: '#121212', rose: '#BE123C', ice: '#90E0EF', beige: '#F5F5DC', stone: '#F5F5F5' }
+                    },
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass-header { @apply bg-white/80 backdrop-blur-md border-b border-zinc-200 dark:bg-zinc-950/80 dark:border-zinc-800; }
+            .glass-card { @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl dark:bg-zinc-900/70 dark:border-zinc-700/50; }
+        }
+        .filter-btn.active {
+            @apply bg-rose-600 border-rose-600 text-white shadow-lg shadow-rose-600/30;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 glass-header transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html"
+                        class="text-2xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                        <svg class="w-8 h-8 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                        </svg>
+                        NORDIC<span class="font-light">SPA</span>
+                    </a>
+                </div>
+                <nav class="hidden lg:flex space-x-8 items-center">
+                    <a href="index.html"
+                        class="nav-link text-zinc-600 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 font-medium transition-colors">Home
+                        1</a>
+                    <a href="home-2.html"
+                        class="nav-link text-zinc-600 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 font-medium transition-colors">Home
+                        2</a>
+                    <a href="about.html"
+                        class="nav-link text-zinc-600 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 font-medium transition-colors">About</a>
+                    <a href="services.html"
+                        class="nav-link text-zinc-600 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 font-medium transition-colors">Services</a>
+                    <a href="booking.html"
+                        class="nav-link text-zinc-600 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 font-medium transition-colors">Booking</a>
+                    <a href="contact.html"
+                        class="nav-link text-zinc-600 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 font-medium transition-colors">Contact</a>
+
+                    <div class="flex items-center space-x-4 border-l border-zinc-300 dark:border-zinc-700 pl-6">
+                        <button
+                            class="theme-toggle w-9 h-9 flex items-center justify-center rounded-full text-zinc-500 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400 transition-colors">
+                            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                                </path>
+                            </svg>
+                            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                                </path>
+                            </svg>
+                        </button>
+                        <button
+                            class="rtl-toggle w-9 h-9 flex items-center justify-center rounded-full text-zinc-500 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400 font-bold text-xs transition-colors">RTL</button>
+
+                        <a href="signup.html"
+                            class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2 rounded-full font-medium transition-colors shadow-lg shadow-rose-600/30">Sign Up</a>
+                    </div>
+                </nav>
+                <div class="lg:hidden flex items-center gap-4">
+                    <button
+                        class="theme-toggle hidden md:flex w-9 h-9 items-center justify-center rounded-full text-zinc-500 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400 transition-colors">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                            </path>
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                            </path>
+                        </svg>
+                    </button>
+                    <button
+                        class="rtl-toggle hidden md:flex w-9 h-9 items-center justify-center rounded-full text-zinc-500 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400 font-bold text-xs transition-colors">RTL</button>
+                    <button id="menu-btn"
+                        class="text-zinc-600 dark:text-zinc-300 hover:text-rose-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu"
+            class="hidden lg:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-800 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html"
+                    class="nav-link block px-3 py-2 rounded-md text-base font-medium text-zinc-900 dark:text-white">Home 1</a>
+                <a href="home-2.html"
+                    class="nav-link block px-3 py-2 rounded-md text-base font-medium text-zinc-900 dark:text-white">Home 2</a>
+                <a href="about.html"
+                    class="nav-link block px-3 py-2 rounded-md text-base font-medium text-zinc-900 dark:text-white">About</a>
+                <a href="services.html"
+                    class="nav-link block px-3 py-2 rounded-md text-base font-medium text-zinc-900 dark:text-white">Services</a>
+                <a href="booking.html"
+                    class="nav-link block px-3 py-2 rounded-md text-base font-medium text-zinc-900 dark:text-white">Booking</a>
+                <a href="contact.html"
+                    class="nav-link block px-3 py-2 rounded-md text-base font-medium text-zinc-900 dark:text-white">Contact</a>
+                <div
+                    class="border-t border-zinc-200 dark:border-zinc-800 pt-4 mt-4 flex items-center gap-3 px-3 md:hidden">
+                    <button
+                        class="theme-toggle w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 transition-colors">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                            </path>
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                            </path>
+                        </svg>
+                    </button>
+                    <button
+                        class="rtl-toggle w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 font-bold text-xs">RTL</button>
+                </div>
+                <div class="mt-4 px-3 flex flex-col gap-2">
+                    <a href="signup.html"
+                        class="text-center w-full block bg-rose-600 text-white px-4 py-2 rounded-lg font-medium">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24">
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center animate-fade-in">
+            <span class="text-xs uppercase font-bold tracking-widest text-rose-500 bg-rose-500/10 px-3 py-1 rounded-full">Spa Catalog</span>
+            <h1 class="text-4xl md:text-6xl font-bold mt-4 mb-6">Our Spa Services & Packages</h1>
+            <p class="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">Discover custom-curated, clinical and holistic spa therapies tailored to restore physical equilibrium and mental calmness.</p>
+        </section>
+
+        <!-- Segment Filters -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="filterAudience('all', this)" class="filter-btn active px-5 py-2.5 rounded-full border text-sm font-semibold border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 bg-white dark:bg-zinc-900 transition-all">
+                    Show All
+                </button>
+                <button onclick="filterAudience('women', this)" class="filter-btn px-5 py-2.5 rounded-full border text-sm font-semibold border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 bg-white dark:bg-zinc-900 transition-all">
+                    👩 Women
+                </button>
+                <button onclick="filterAudience('men', this)" class="filter-btn px-5 py-2.5 rounded-full border text-sm font-semibold border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 bg-white dark:bg-zinc-900 transition-all">
+                    👨 Men
+                </button>
+                <button onclick="filterAudience('adults', this)" class="filter-btn px-5 py-2.5 rounded-full border text-sm font-semibold border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 bg-white dark:bg-zinc-900 transition-all">
+                    💆 Adults & Couples
+                </button>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="services-container">
+                
+                <!-- Service 1: Women -->
+                <div class="service-card glass-card bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden hover-lift border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between" data-audience="women">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Facial & Skincare" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-purple-600/90 text-white text-xs px-2.5 py-1 rounded-full font-bold backdrop-blur-md uppercase tracking-wider">Women</span>
+                            <span class="absolute bottom-4 right-4 bg-zinc-950/80 text-zinc-100 text-xs px-3 py-1.5 rounded-lg font-semibold backdrop-blur-md">Skincare</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-zinc-900 dark:text-white">Radiance Facial & Skincare</h3>
+                                <div class="text-right">
+                                    <span class="block text-2xl font-extrabold text-rose-600 dark:text-rose-500">$120</span>
+                                    <span class="text-xs text-zinc-400">60 Mins</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">Key Benefits:</h4>
+                                <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                                    <li class="flex items-center gap-2">✔ Rejuvenates and brightens complexion</li>
+                                    <li class="flex items-center gap-2">✔ Promotes deep hydration and elasticity</li>
+                                    <li class="flex items-center gap-2">✔ Smooths fine lines & stimulates collagen</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">What's Included:</h4>
+                                <p class="text-sm text-zinc-500 dark:text-zinc-400">Double botanical oil cleanse, organic fruit enzyme exfoliation, custom cellular clay masque, jade roller facial massage, and application of vitamin C serum.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 pt-0 mt-4">
+                        <a href="booking.html" class="block w-full text-center bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-full font-semibold transition-colors text-sm shadow-md hover:shadow-lg">Book Service</a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Women -->
+                <div class="service-card glass-card bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden hover-lift border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between" data-audience="women">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Massage Therapy" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-purple-600/90 text-white text-xs px-2.5 py-1 rounded-full font-bold backdrop-blur-md uppercase tracking-wider">Women</span>
+                            <span class="absolute bottom-4 right-4 bg-zinc-950/80 text-zinc-100 text-xs px-3 py-1.5 rounded-lg font-semibold backdrop-blur-md">Massage</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-zinc-900 dark:text-white">Aromatherapy Stone Massage</h3>
+                                <div class="text-right">
+                                    <span class="block text-2xl font-extrabold text-rose-600 dark:text-rose-500">$150</span>
+                                    <span class="text-xs text-zinc-400">75 Mins</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">Key Benefits:</h4>
+                                <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                                    <li class="flex items-center gap-2">✔ Relieves deep-seated chronic muscle tension</li>
+                                    <li class="flex items-center gap-2">✔ Balances sensory nervous system</li>
+                                    <li class="flex items-center gap-2">✔ Stimulates lymphatic drainage circulation</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">What's Included:</h4>
+                                <p class="text-sm text-zinc-500 dark:text-zinc-400">Infusion of custom lavender-eucalyptus essential oils, full body massage with heated basalt river stones, and finishing warm towel compress.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 pt-0 mt-4">
+                        <a href="booking.html" class="block w-full text-center bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-full font-semibold transition-colors text-sm shadow-md hover:shadow-lg">Book Service</a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Men -->
+                <div class="service-card glass-card bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden hover-lift border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between" data-audience="men">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Deep Tissue Massage" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-blue-600/90 text-white text-xs px-2.5 py-1 rounded-full font-bold backdrop-blur-md uppercase tracking-wider">Men</span>
+                            <span class="absolute bottom-4 right-4 bg-zinc-950/80 text-zinc-100 text-xs px-3 py-1.5 rounded-lg font-semibold backdrop-blur-md">Massage</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-zinc-900 dark:text-white">Deep Tissue Sports Massage</h3>
+                                <div class="text-right">
+                                    <span class="block text-2xl font-extrabold text-rose-600 dark:text-rose-500">$140</span>
+                                    <span class="text-xs text-zinc-400">70 Mins</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">Key Benefits:</h4>
+                                <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                                    <li class="flex items-center gap-2">✔ Breaks down painful lactic acid buildup</li>
+                                    <li class="flex items-center gap-2">✔ Promotes muscular tissue flexibility</li>
+                                    <li class="flex items-center gap-2">✔ Targets joint stiffening & sore zones</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">What's Included:</h4>
+                                <p class="text-sm text-zinc-500 dark:text-zinc-400">Targeted myofascial release, application of pain-relieving magnesium gel, deep tissue pressure therapy, and guided assisted joint stretches.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 pt-0 mt-4">
+                        <a href="booking.html" class="block w-full text-center bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-full font-semibold transition-colors text-sm shadow-md hover:shadow-lg">Book Service</a>
+                    </div>
+                </div>
+
+                <!-- Service 4: Men -->
+                <div class="service-card glass-card bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden hover-lift border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between" data-audience="men">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Facial & Grooming" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-blue-600/90 text-white text-xs px-2.5 py-1 rounded-full font-bold backdrop-blur-md uppercase tracking-wider">Men</span>
+                            <span class="absolute bottom-4 right-4 bg-zinc-950/80 text-zinc-100 text-xs px-3 py-1.5 rounded-lg font-semibold backdrop-blur-md">Skincare</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-zinc-900 dark:text-white">Active Grooming & Facial</h3>
+                                <div class="text-right">
+                                    <span class="block text-2xl font-extrabold text-rose-600 dark:text-rose-500">$110</span>
+                                    <span class="text-xs text-zinc-400">50 Mins</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">Key Benefits:</h4>
+                                <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                                    <li class="flex items-center gap-2">✔ Combats dry razor burn & skin irritation</li>
+                                    <li class="flex items-center gap-2">✔ Extracts dirt & cleans deep facial pores</li>
+                                    <li class="flex items-center gap-2">✔ Hydrates and softens beard hair follicle</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">What's Included:</h4>
+                                <p class="text-sm text-zinc-500 dark:text-zinc-400">Hot aromatic steam towel treatment, activated charcoal facial exfoliant scrub, custom pore clay masque, and beard conditioning oil massage.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 pt-0 mt-4">
+                        <a href="booking.html" class="block w-full text-center bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-full font-semibold transition-colors text-sm shadow-md hover:shadow-lg">Book Service</a>
+                    </div>
+                </div>
+
+                <!-- Service 5: Adults & Couples -->
+                <div class="service-card glass-card bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden hover-lift border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between" data-audience="adults">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.pexels.com/photos/36420274/pexels-photo-36420274.jpeg" alt="Couples Ritual" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-emerald-600/90 text-white text-xs px-2.5 py-1 rounded-full font-bold backdrop-blur-md uppercase tracking-wider">Adults & Couples</span>
+                            <span class="absolute bottom-4 right-4 bg-zinc-950/80 text-zinc-100 text-xs px-3 py-1.5 rounded-lg font-semibold backdrop-blur-md">Wellness</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-zinc-900 dark:text-white">Nordic Couples Ritual</h3>
+                                <div class="text-right">
+                                    <span class="block text-2xl font-extrabold text-rose-600 dark:text-rose-500">$290</span>
+                                    <span class="text-xs text-zinc-400">90 Mins</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">Key Benefits:</h4>
+                                <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                                    <li class="flex items-center gap-2">✔ Synchronizes recovery and blood pressure</li>
+                                    <li class="flex items-center gap-2">✔ Induces profound shared sensory quietness</li>
+                                    <li class="flex items-center gap-2">✔ Recharges natural cellular immunity</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">What's Included:</h4>
+                                <p class="text-sm text-zinc-500 dark:text-zinc-400">Private guided wood-fired cedar sauna, private dual commercial-grade cold plunge cycles, couples breathwork guide, and premium lavender tea infusion.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 pt-0 mt-4">
+                        <a href="booking.html" class="block w-full text-center bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-full font-semibold transition-colors text-sm shadow-md hover:shadow-lg">Book Service</a>
+                    </div>
+                </div>
+
+                <!-- Service 6: Adults & Couples -->
+                <div class="service-card glass-card bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden hover-lift border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between" data-audience="adults">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Adults Contrast" class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-emerald-600/90 text-white text-xs px-2.5 py-1 rounded-full font-bold backdrop-blur-md uppercase tracking-wider">Adults & Couples</span>
+                            <span class="absolute bottom-4 right-4 bg-zinc-950/80 text-zinc-100 text-xs px-3 py-1.5 rounded-lg font-semibold backdrop-blur-md">Wellness</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-2xl font-bold text-zinc-900 dark:text-white">Ultimate Contrast Wellness</h3>
+                                <div class="text-right">
+                                    <span class="block text-2xl font-extrabold text-rose-600 dark:text-rose-500">$160</span>
+                                    <span class="text-xs text-zinc-400">80 Mins</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">Key Benefits:</h4>
+                                <ul class="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
+                                    <li class="flex items-center gap-2">✔ Increases heart rate variability dramatically</li>
+                                    <li class="flex items-center gap-2">✔ Increases restful deep sleep efficiency</li>
+                                    <li class="flex items-center gap-2">✔ Decreases chronic internal inflammation</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="text-xs uppercase font-bold text-zinc-400 dark:text-zinc-500 tracking-wider mb-2">What's Included:</h4>
+                                <p class="text-sm text-zinc-500 dark:text-zinc-400">Expert-led contrast protocol briefing, 3 dynamic cycles of sauna (180°F) and plunge (39°F), Wim Hof breathing exercise, and custom recovery plan handout.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-8 pt-0 mt-4">
+                        <a href="booking.html" class="block w-full text-center bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-full font-semibold transition-colors text-sm shadow-md hover:shadow-lg">Book Service</a>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </section>
+
+        <!-- Special Bundles & Offers -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 mb-16 animate-fade-in">
+            <div class="bg-gradient-to-br from-rose-500/10 via-purple-500/10 to-transparent border border-rose-500/20 rounded-3xl p-8 md:p-12 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl">
+                    <span class="text-xs uppercase font-bold tracking-widest text-rose-500 bg-rose-500/10 px-3 py-1 rounded-full">Spa Bundle Deal</span>
+                    <h3 class="text-3xl font-bold mt-4 mb-3">Upgrade to a Full Backyard Spa Retreat</h3>
+                    <p class="text-zinc-650 dark:text-zinc-400 text-sm leading-relaxed">Combine any of our clinical skincare sessions or massage therapies with a private mobile sauna trailer or digital cold plunge rental. Add a **Digital Cold Plunge Tub** to any 24h sauna package for only <strong class="text-rose-600 dark:text-rose-400">+$99</strong>. Custom aromatherapy kit included free.</p>
+                </div>
+                <div class="flex-shrink-0">
+                    <a href="booking.html" class="inline-block bg-rose-600 hover:bg-rose-700 text-white px-8 py-4 rounded-full font-bold transition-all shadow-lg shadow-rose-600/30 hover-lift">Bundle & Save</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Testimonials -->
+        <section class="py-16 bg-zinc-100 dark:bg-zinc-900 rounded-3xl max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 border border-zinc-200 dark:border-zinc-800 animate-fade-in">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="text-rose-500 text-2xl mb-4 block">★★★★★</span>
+                <p class="text-xl md:text-2xl font-light italic text-zinc-800 dark:text-zinc-200 mb-6">"The Radiance Facial left my skin glowing for days, and the Nordic Couples Ritual was the perfect shared experience. Pure bliss."</p>
+                <h4 class="font-bold text-sm text-zinc-900 dark:text-white">— Clara & Michael S., Verified Guests</h4>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="bg-white text-zinc-600 dark:bg-zinc-950 dark:text-zinc-300 border-t border-zinc-200 dark:border-zinc-800 pt-16 pb-8 mt-auto transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <a href="index.html"
+                        class="text-2xl font-bold text-zinc-900 dark:text-white flex items-center gap-2 mb-6">
+                        <svg class="w-8 h-8 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                        </svg>
+                        NORDIC<span class="font-light">SPA</span>
+                    </a>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-6">Premium mobile sauna and cold plunge
+                        rentals delivered to your doorstep. Experience the ultimate contrast therapy for recovery and
+                        wellness.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-zinc-400 hover:text-rose-600 dark:hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-rose-600 dark:hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-zinc-900 dark:text-white font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="about.html" class="hover:text-rose-500 transition-colors">Our Story</a></li>
+                        <li><a href="services.html" class="hover:text-rose-500 transition-colors">Spa Services</a></li>
+                        <li><a href="booking.html" class="hover:text-rose-500 transition-colors">Booking & Recovery</a></li>
+                        <li><a href="contact.html" class="hover:text-rose-500 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Service Areas -->
+                <div>
+                    <h3 class="text-zinc-900 dark:text-white font-semibold mb-6">Service Areas</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-rose-600" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg> Metro Area</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-rose-600" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg> North Suburbs</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-rose-600" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg> West County</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-rose-600" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg> Lakeside Region</li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-zinc-900 dark:text-white font-semibold mb-6">Stay Updated</h3>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-4">Subscribe for wellness tips and exclusive
+                        rental offers.</p>
+                    <form class="flex flex-col gap-3">
+                        <input type="email" placeholder="Your email address" required
+                            class="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white px-4 py-2 rounded-lg focus:outline-none focus:border-rose-600 transition-colors">
+                        <button type="submit"
+                            class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-zinc-200 dark:border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-zinc-500 dark:text-zinc-400">
+                <p>&copy; 2026 NordicSpa Rentals. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-rose-600 dark:hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-rose-600 dark:hover:text-white transition-colors">Terms of
+                        Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button id="scrollTopBtn"
+        class="fixed bottom-8 right-8 bg-rose-600 hover:bg-rose-700 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg shadow-rose-600/30 z-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        function filterAudience(audience, element) {
+            // Update filter buttons classes
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-rose-600', 'border-rose-600', 'text-white', 'shadow-lg', 'shadow-rose-600/30');
+                btn.classList.add('border-zinc-200', 'dark:border-zinc-800', 'text-zinc-600', 'dark:text-zinc-300', 'bg-white', 'dark:bg-zinc-900');
+            });
+            element.classList.add('active', 'bg-rose-600', 'border-rose-600', 'text-white', 'shadow-lg', 'shadow-rose-600/30');
+            element.classList.remove('border-zinc-200', 'dark:border-zinc-800', 'text-zinc-600', 'dark:text-zinc-300', 'bg-white', 'dark:bg-zinc-900');
+
+            // Filter service cards
+            const cards = document.querySelectorAll('.service-card');
+            cards.forEach(card => {
+                if (audience === 'all' || card.getAttribute('data-audience') === audience) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

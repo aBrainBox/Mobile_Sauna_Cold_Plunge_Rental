@@ -79,11 +79,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (href === currentPath) {
             if (link.closest('#mobile-menu')) {
                 // Mobile/Tablet active state - Highlighting
-                link.classList.add('bg-amber-50', 'dark:bg-amber-900/20', 'text-amber-600', 'dark:text-amber-400', 'border-l-4', 'border-amber-600', 'pl-4', 'pr-3');
+                link.classList.add('bg-rose-50', 'dark:bg-rose-900/20', 'text-rose-600', 'dark:text-rose-400', 'border-l-4', 'border-rose-600', 'pl-4', 'pr-3');
                 link.classList.remove('px-3', 'text-zinc-900', 'dark:text-white');
             } else {
                 // Desktop active state
-                link.classList.add('text-amber-600', 'dark:text-amber-400', 'font-semibold');
+                link.classList.add('text-rose-600', 'dark:text-rose-400', 'font-semibold');
                 link.classList.remove('text-zinc-600', 'dark:text-zinc-300');
             }
         }
